@@ -6,8 +6,8 @@ async function globalSetup() {
   const setCredentials = pkg.default ? pkg.default.setCredentials : pkg.setCredentials;
   try {
     await setCredentials({
-      serviceId: '922eff48-df42-cd03-0d83-8f1b7efc2f5a',
-      secret: 'dLLkcxp0gVIh90XlCsmLQs3Zo6Pp4Oz7',
+      serviceId: process.env.EVINCED_SERVICE_ID,
+      secret: process.env.EVINCED_API_KEY,
     });
   } catch (error) {
     throw new Error('Evinced SDK authorization failure: ' + error.message);
